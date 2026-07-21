@@ -1,0 +1,32 @@
+package com.guessgame.model;
+
+/**
+ * Task 2 bonus requirement: "Difficulty levels: Easy (1-50, 10 attempts),
+ * Medium (1-100, 7 attempts), Hard (1-200, 5 attempts)".
+ */
+public enum Difficulty {
+    EASY("Easy", 1, 50, 10),
+    MEDIUM("Medium", 1, 100, 7),
+    HARD("Hard", 1, 200, 5);
+
+    private final String label;
+    private final int min;
+    private final int max;
+    private final int maxAttempts;
+
+    Difficulty(String label, int min, int max, int maxAttempts) {
+        this.label = label;
+        this.min = min;
+        this.max = max;
+        this.maxAttempts = maxAttempts;
+    }
+
+    public String getLabel() { return label; }
+    public int getMin() { return min; }
+    public int getMax() { return max; }
+    public int getMaxAttempts() { return maxAttempts; }
+
+    public String getRangeText() {
+        return min + " to " + max;
+    }
+}
